@@ -1,12 +1,14 @@
-
-from pathlib import Path
+import sqlite3
 import pandas as pd
+import matplotlib.pyplot as plt
 
-csv_file = Path(__file__).resolve().parent.parent / "data" / "study_session_tracker.csv"
+conn = sqlite3.connect("study_data.db")
+pd.read_csv("data/study_session_tracker.csv").to_sql("study", conn, if_exists="replace", index=False)
 
-print(csv_file)
-print(csv_file.exists())
+#Testing if it opens
+"""count = pd.read_sql_query(
+    "SELECT * FROM study;",
+    conn
+)
 
-df = pd.read_csv(csv_file)
-
-print(df.head())
+print(count)"""
