@@ -18,7 +18,7 @@ print(test)"""
 
 df = pd.read_sql("SELECT * FROM study", conn)
 
-#If you select a date it shows all study sessions on that date. Otherwise df stays to selecting everyhting from above
+#If you select a date it shows all study sessions on that date. Otherwise df stays to selecting everything from above
 date = input("Enter Date (Enter Nothing for full data): ")
 if date:
     df = df[df["date"] == date]
