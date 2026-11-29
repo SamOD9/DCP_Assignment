@@ -17,7 +17,7 @@ print(test)"""
 
 while True:
     #The menu choice
-    choice = input("\n1.Inspect \n2.Insert \n3.Graph \n4.Quit:\n ")
+    choice = input("\n1.Inspect \n2.Insert \n3.Graph \n4.Quit:\n\nAnswer: ")
     df = pd.read_sql("SELECT * FROM study", conn)
 
     if choice == "1":
@@ -36,7 +36,7 @@ while True:
     #Graphs
     elif choice == "3":
         print("\n\nWhich graph would you like to see?")
-        graph = input("\n1.Focus by Subject \n2.Caffeine \n3.Location: ")
+        graph = input("\n1.Focus by Subject \n2.Caffeine \n3.Location:\n\nAnswer: ")
         if graph == "1":
             df.groupby("subject_focus")["focus"].mean().sort_values().plot.bar(title="Average Focus by Subject")
         elif graph == "2":
