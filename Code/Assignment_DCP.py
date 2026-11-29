@@ -33,7 +33,20 @@ while True:
         conn.execute("INSERT INTO study VALUES (?,?,?,?,?,?,?,?)", row)
         conn.commit()
 
-    #elif choice == "3":
+    #Graphs
+    elif choice == "3":
+        print("\n\nWhich graph would you like to see?")
+        graph = input("\n1.Focus by Subject \n2.Caffeine \n3.Location: ")
+        if graph == "1":
+            df.groupby("subject_focus")["focus"].mean().sort_values().plot.bar(title="Average Focus by Subject")
+        elif graph == "2":
+            df.groupby("caffeine")["focus"].mean().plot.bar(title="Average Focus: Caffeine (y) vs None (n)")
+        elif graph == "3":
+            df.groupby("location")[["focus", "num_of_distractions"]].mean().plot.bar(title="Focus and Distractions by Location")
+        else:
+            print("Please enter 1, 2 or 3")
+            continue
+        plt.show()
 
     elif choice == "4":
         print("Thank you for visiting my project")
