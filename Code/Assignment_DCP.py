@@ -27,7 +27,11 @@ while True:
             df = df[df["date"] == date]
         print(df.to_string())
 
-    #elif choice == "2":
+    #Inserting data into the database
+    elif choice == "2":
+        row = [input(column + ": ") or None for column in df.columns]
+        conn.execute("INSERT INTO study VALUES (?,?,?,?,?,?,?,?)", row)
+        conn.commit()
 
     #elif choice == "3":
 
