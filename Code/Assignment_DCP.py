@@ -48,6 +48,7 @@ while True:
             continue
         plt.show()
 
+    #
     elif choice == "4":
         print("Thank you for visiting my project")
         break
