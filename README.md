@@ -64,4 +64,5 @@ There is a menu when you run the code that asks the user to enter 1, 2, 3 or 4 a
 I found that if i have caffeine and study from home i have the best chance of being focused
 ## References
 Notes form the github
+
 https://www.w3schools.com/python/pandas/ref_df_groupby.asp For using `groupby()` to find the averages for graphing
