@@ -2,6 +2,10 @@
 ## Study Session Tracker
 I have chosen to do my dataset on my study sessions as its something i do most days and is easily measured
 
+## Proof of data collection
+<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/7a249e92-9746-4f34-aaef-81a0091d844f" />
+<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/0807037a-2c60-4252-8a20-c18b0109c581" />
+
 ## Questions
 Q1. Which subject gets my best focus, and which gets my worst?  
 Q2. Does caffeine make a difference?  
@@ -43,8 +47,10 @@ Other
 | 3 | Okay |
 | 4 | Good  |
 | 5 | Deep focus |
+
 ## Description of the project
 This project is to track and analyse my study patterns. And see if there’s ways to optimise study for the future as sitting down and studying is something I struggle to do.
+
 ## Instructions for use
 There is a menu when you run the code that asks the user to enter 1, 2, 3 or 4 and depending on you choice it will take you to a new page showing either 
 1. The data,
@@ -52,6 +58,7 @@ There is a menu when you run the code that asks the user to enter 1, 2, 3 or 4 a
 3. graphs or
 4. Exit the code
 then you do whats prompted if there is anything to do.
+
 ## How it works
 1. Load: pandas reads `data/study_session_tracker.csv` into a DataFrame, and `to_sql` copies it into a table called `study` in `StudySessions.db`. The table is replaced each time the program runs, so rows are never duplicated.
 2. Menu: a `while True` loop shows four options: Inspect, Answer Questions, Graphs and Quit. The table is read back with `pd.read_sql` after each menu choice.
@@ -62,15 +69,18 @@ then you do whats prompted if there is anything to do.
    - Q3 averages focus and number of distractions for each location.
 5. Graphs: pandas `groupby` calculates the averages and matplotlib shows them as bar charts: focus by subject, focus by caffeine, and focus and distractions by location.
 6. Quit: option 4 ends the loop.
+
 ## Findings
 1. I found that i get the most focus at home and the most distractions at the library
 2. I found that caffeine makes a slight difference in improving my focus but only by a small amount
 3. And that databases got my best focus this year and Anlaytics for Decision Making got my worst
 I found that if i have caffeine and study from home i have the best chance of being focused
+
 ## References
 Notes form the github
 
 https://www.w3schools.com/python/pandas/ref_df_groupby.asp For using `groupby()` to find the averages for graphing
+
 ## What i am most proud of
 My Graphs
 
