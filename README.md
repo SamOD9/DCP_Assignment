@@ -45,3 +45,15 @@ Other
 | 5 | Deep focus |
 ## Description of the project
 This project is to track and analyse my study patterns. And see if there’s ways to optimise study for the future as sitting down and studying is something I struggle to do.
+## Instructions for use
+There is a menu when you run the code that asks the user to enter 1, 2, 3 or 4 and depending on you choice it will take you to a new page showing either 1. The data, 2.Answering the questions, 3. graphs or 4. Exit the code then you do whats prompted if there is anything to do.
+## How it works
+1. Load: pandas reads `data/study_session_tracker.csv` into a DataFrame, and `to_sql` copies it into a table called `study` in `StudySessions.db`. The table is replaced each time the program runs, so rows are never duplicated.
+2. Menu: a `while True` loop shows four options: Inspect, Answer Questions, Graphs and Quit. The table is read back with `pd.read_sql` after each menu choice.
+3. Inspect: entering a date (DD/MM/YYYY, like in the CSV) shows the sessions on that day. Pressing Enter without a date shows all the data.
+4. Answer Questions: each question runs a SQL query and prints the result as a table.
+   - Q1 averages focus for each subject, ordered from best to worst. `WHERE focus IS NOT NULL` leaves out sessions with no focus score.
+   - Q2 averages focus with and without caffeine.
+   - Q3 averages focus and number of distractions for each location.
+5. Graphs: pandas `groupby` calculates the averages and matplotlib shows them as bar charts: focus by subject, focus by caffeine, and focus and distractions by location.
+6. Quit: option 4 ends the loop.
