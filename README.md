@@ -71,3 +71,10 @@ I found that if i have caffeine and study from home i have the best chance of be
 Notes form the github
 
 https://www.w3schools.com/python/pandas/ref_df_groupby.asp For using `groupby()` to find the averages for graphing
+## What i am most proud of
+My Graphs
+<img width="1276" height="1068" alt="image" src="https://github.com/user-attachments/assets/59660086-1c73-4a1d-a6a7-6c69b713a23f" />
+<img width="1274" height="1058" alt="image" src="https://github.com/user-attachments/assets/89625310-2469-480c-a204-1e1d0700ed6e" />
+<img width="1278" height="1070" alt="image" src="https://github.com/user-attachments/assets/236a1f79-85be-4ccf-b7d3-ca7a047f8d6e" />
+
+
