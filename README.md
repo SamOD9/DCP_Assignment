@@ -73,6 +73,8 @@ Notes form the github
 https://www.w3schools.com/python/pandas/ref_df_groupby.asp For using `groupby()` to find the averages for graphing
 ## What i am most proud of
 My Graphs
+
+
 <img width="600" height="500" alt="image" src="https://github.com/user-attachments/assets/59660086-1c73-4a1d-a6a7-6c69b713a23f" />
 <img width="600" height="500" alt="image" src="https://github.com/user-attachments/assets/89625310-2469-480c-a204-1e1d0700ed6e" />
 <img width="600" height="500" alt="image" src="https://github.com/user-attachments/assets/236a1f79-85be-4ccf-b7d3-ca7a047f8d6e" />
