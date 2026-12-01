@@ -79,4 +79,7 @@ My Graphs
 <img width="600" height="500" alt="image" src="https://github.com/user-attachments/assets/89625310-2469-480c-a204-1e1d0700ed6e" />
 <img width="600" height="500" alt="image" src="https://github.com/user-attachments/assets/236a1f79-85be-4ccf-b7d3-ca7a047f8d6e" />
 
-
+## What i learnt
+I learnt how to use SQL in python which i never knew was possible before this module which i think is very cool.
+How to creat Graphs using matplotlib
+I also learnt my best study is with caffeine at home
