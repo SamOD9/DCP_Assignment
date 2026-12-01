@@ -43,3 +43,5 @@ Other
 | 3 | Okay |
 | 4 | Good  |
 | 5 | Deep focus |
+## Description of the project
+This project is to track and analyse my study patterns. And see if there’s ways to optimise study for the future as sitting down and studying is something I struggle to do.
