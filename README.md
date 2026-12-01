@@ -57,3 +57,11 @@ There is a menu when you run the code that asks the user to enter 1, 2, 3 or 4 a
    - Q3 averages focus and number of distractions for each location.
 5. Graphs: pandas `groupby` calculates the averages and matplotlib shows them as bar charts: focus by subject, focus by caffeine, and focus and distractions by location.
 6. Quit: option 4 ends the loop.
+## Findings
+1. I found that i get the most focus at home and the most distractions at the library
+2. I found that caffeine makes a slight difference in improving my focus but only by a small amount
+3. And that databases got my best focus this year and Anlaytics for Decision Making got my worst
+I found that if i have caffeine and study from home i have the best chance of being focused
+## References
+Notes form the github
+https://www.w3schools.com/python/pandas/ref_df_groupby.asp For using `groupby()` to find the averages for graphing
