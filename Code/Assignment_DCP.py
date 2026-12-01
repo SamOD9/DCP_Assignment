@@ -3,21 +3,22 @@ import sqlite3
 import pandas as pd
 import matplotlib.pyplot as plt
 
-#Connecting sql to csv 
-conn = sqlite3.connect("study_data.db")
-pd.read_csv("data/study_session_tracker.csv").to_sql("study", conn, if_exists="replace", index=False)
+#Read the CSV file and load it into sql
+df = pd.read_csv("data/study_session_tracker.csv")          
 
-#Testing if it opens
-"""test = pd.read_sql_query(
-    "SELECT * FROM study;",
-    conn
-)
+conn = sqlite3.connect("StudySessions.db")
 
-print(test)"""
+#Copied into table
+df.to_sql("study", conn, if_exists="replace", index=False)
+
+#Testing
+#result = pd.read_sql("SELECT * FROM study", conn)
+#print(result)
+
 
 while True:
     #The menu choice
-    choice = input("\n1.Inspect \n2.Insert \n3.Graph \n4.Quit:\n\nAnswer: ")
+    choice = input("\n1.Inspect \n2.Answer Questions \n3.Questions Answered \n4.Quit:\n\nAnswer: ")
     df = pd.read_sql("SELECT * FROM study", conn)
 
     if choice == "1":
@@ -27,11 +28,27 @@ while True:
             df = df[df["date"] == date]
         print(df.to_string())
 
-    #Inserting data into the database
+    #Answering questions
     elif choice == "2":
-        row = [input(column + ": ") or None for column in df.columns]
-        conn.execute("INSERT INTO study VALUES (?,?,?,?,?,?,?,?)", row)
-        conn.commit()
+        print("""
+        Which question would you like to be answered? \n
+        \nQ1. Which subject gets my best focus, and which gets my worst? 
+        \nQ2. Does caffeine make a difference?
+        \nQ3. Where do i focus best, and where do i get the most distractions?
+        """)
+    
+        question = input("\n\nAnswer (Enter 1 2 or 3): ")
+        if question == "1":
+            print("Q1: Focus by subject\n")
+            q1 =pd.read_sql("""
+                            SELECT subject_focus, AVG(focus) 
+                            FROM study 
+                            WHERE focus IS NOT NULL 
+                            GROUP BY subject_focus 
+                            ORDER BY AVG(focus) DESC
+                            """,conn)
+            print(q1)
+        
 
     #Graphs
     elif choice == "3":
