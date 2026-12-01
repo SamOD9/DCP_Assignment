@@ -18,7 +18,7 @@ df.to_sql("study", conn, if_exists="replace", index=False)
 
 while True:
     #The menu choice
-    choice = input("\n1.Inspect \n2.Answer Questions \n3.Questions Answered \n4.Quit:\n\nAnswer: ")
+    choice = input("\n1.Inspect \n2.Answer Questions \n3.Graphs \n4.Quit:\n\nAnswer: ")
     df = pd.read_sql("SELECT * FROM study", conn)
 
     if choice == "1":
@@ -38,6 +38,7 @@ while True:
         """)
     
         question = input("\n\nAnswer (Enter 1 2 or 3): ")
+
         if question == "1":
             print("Q1: Focus by subject\n")
             q1 =pd.read_sql("""
@@ -48,7 +49,22 @@ while True:
                             ORDER BY AVG(focus) DESC
                             """,conn)
             print(q1)
-        
+
+        elif question == "2":
+                print("Q2: Does caffeine make a difference?")
+                q2 =pd.read_sql("""SELECT caffeine, AVG(focus)
+                                    FROM study 
+                                    GROUP BY caffeine
+                                    """,conn)
+                print(q2)
+
+        elif question == "3":
+            print("Q3: Where do i focus the best, and where do i get the most distractions")
+            q3 =pd.read_sql("""SELECT location, AVG(focus), AVG(num_of_distractions)
+                            FROM study 
+                            GROUP BY location
+                            """,conn)
+            print(q3)
 
     #Graphs
     elif choice == "3":
